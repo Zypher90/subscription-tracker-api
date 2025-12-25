@@ -4,7 +4,7 @@ const userSchema = mongoose.Schema({
     name : { type: String,
         required: [true, "Username is required"],
         trim: true,
-        minLength: 5,
+        minLength: 0,
         maxLength: 50,
     },
     email: { type: String,
@@ -19,7 +19,6 @@ const userSchema = mongoose.Schema({
         required: [true, "Password is required"],
         trim: true,
         minLength: 5,
-        maxLength: 20,
     }
 });
 
