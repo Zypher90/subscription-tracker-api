@@ -1,14 +1,14 @@
 import mongoose from 'mongoose';
-import {DB_URI, NODE_ENV} from "../config/env.js";
+import env from "../config/env.js";
 
-if(!DB_URI) {
+if(!env.DB_URI) {
     throw new Error('MongoDB URI is missing');
 }
 
 const connectDB = async() => {
     try {
-        await mongoose.connect(DB_URI);
-        console.log(`Connected to MongoDB server in ${NODE_ENV} mode`);
+        await mongoose.connect(env.DB_URI);
+        console.log(`Connected to MongoDB server in ${env.NODE_ENV} mode`);
     }
     catch(err) {
         console.log(err);

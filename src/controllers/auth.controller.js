@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import User from "../models/user.model.js";
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import {JWT_EXPIRY, JWT_SECRET} from "../config/env.js";
+import env from "../config/env.js";
 
 export const signUp = async (req, res, next) => {
     const session = await mongoose.startSession();
@@ -18,8 +18,9 @@ export const signUp = async (req, res, next) => {
         const salt = await bcrypt.genSalt(10);
         const hashPwd = await bcrypt.hash(password, salt);
 
-        const newUsers = await User.create([{name, email, password: hashPwd}], {session});
-        const token = jwt.sign({userID : newUsers[0]._id}, JWT_SECRET, {expiresIn: JWT_EXPIRY});
+        const newUser = await User.create([{name, email, password: hashPwd}], {session});
+        const token = jwt.sign({userID : newUser._id},
+            env.JWT_SECRET, {expiresIn: env.JWT_EXPIRY});
 
         await session.commitTransaction()
         await session.endSession()
@@ -29,7 +30,7 @@ export const signUp = async (req, res, next) => {
                 message: "User signed up successfully",
                 data : {
                     token,
-                    user: newUsers[0],
+                    user: newUser,
                 }
             }
         )
@@ -60,7 +61,8 @@ export const signIn = async (req, res, next) => {
             throw error;
         }
 
-        const token = jwt.sign({userId : user._id}, JWT_SECRET, {expiresIn: JWT_EXPIRY});
+        const token = jwt.sign({userId : user._id},
+            env.JWT_SECRET, {expiresIn: env.JWT_EXPIRY});
 
         res.status(200).json({
             success: true,

@@ -4,10 +4,11 @@ import { signIn } from '../controllers/auth.controller.js';
 
 const authRouter = Router();
 
-authRouter.post('/sign-up', signUp)
+authRouter.route("/sign-up").post(signUp);
 authRouter.post('/sign-in', signIn)
 authRouter.post('/sign-out', (req, res) => {
     res.send({title : 'Sign Out'});
 })
+
 
 export default authRouter;

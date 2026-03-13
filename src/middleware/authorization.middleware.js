@@ -1,8 +1,8 @@
 import jwt from 'jsonwebtoken'
-import {JWT_SECRET} from '../config/env.js'
-import User from '../models/User.model,js';
+import env from '../config/env.js'
+import User from '../models/user.model.js';
 
-const authorize = (req, res, next) => {
+const authorize = async (req, res, next) => {
     try {
         let token;
 
@@ -14,12 +14,12 @@ const authorize = (req, res, next) => {
                 message:'Unauthorized',
             })
         }
-        const verified = jwt.verify(token, JWT_SECRET);
+        const verified = jwt.verify(token, env.JWT_SECRET);
 
         const user =  await User.findById(verified.userID)
         if(!user) {
             res.status(401).send({
-                message:'Unauthorized',
+                message:'User Not Found',
             })
         }
         req.user = user
@@ -31,3 +31,5 @@ const authorize = (req, res, next) => {
         })
     }
 }
+
+export default authorize;

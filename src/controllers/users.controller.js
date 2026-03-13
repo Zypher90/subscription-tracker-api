@@ -30,3 +30,16 @@ export const getUser = async (req, res, next) => {
         next(err);
     }
 }
+
+export const createUser = async (req, res, next) => {
+    try{
+        const {name, email, password} = req.body;
+        const user = await User.create({name, email, password});
+        res.status(201).json({
+            success: true,
+            data: user,
+        })
+    }catch(err){
+        next(err);
+    }
+}
